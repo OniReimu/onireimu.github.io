@@ -15,6 +15,8 @@ redirect_from:
 {% endif %}
 {% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
 
+{% include hero-banner.html %}
+
 <span class='anchor' id='about-me'></span>
 
 I am a [Lecturer](https://www.wikiwand.com/en/articles/Academic_ranks_(Australia_and_New_Zealand)) at [University of Technology Sydney](https://www.uts.edu.au/about/faculty-engineering-and-information-technology) where I also obtained my PhD. Before that, I was a Postdoctoral Fellow at the [CSIRO Data61](https://www.csiro.au/en/research/technology-space?start=0&count=12) working with [Dr. Xiwei Xu](https://scholar.google.com/citations?user=x9IUq78AAAAJ), [Prof. Shiping Chen](https://scholar.google.com/citations?user=z4We1-UAAAAJ), and [Dr. Wei Ni](https://scholar.google.com/citations?user=GMS201gAAAAJ). I received my B.Eng. and M.Eng. degrees in Telecommunication Network Engineering from the [University of New South Wales](https://www.unsw.edu.au/engineering/our-schools/electrical-engineering-telecommunications).

@@ -388,3 +388,46 @@ body.dark-theme .paper-box {
 hr {
   border-top: 1px dashed var(--sk-line);
 }
+
+
+// ---- Hero banner: "the last nodes" -------------------------------------------
+// A 496x135 pixel-art loop shown at a whole-number scale (2x, 1x on phones) and
+// centre-cropped to the column (2x = 992px covers the widest column, 985px). The still is a background picked by theme; the
+// video (_includes/hero-banner.html) is laid over it once it plays.
+.hero-banner {
+  position: relative;
+  box-sizing: content-box; // the border must not eat into the whole-number height
+  height: 270px;
+  margin: 0 0 1.6em;
+  overflow: hidden;
+  border: 1px solid var(--sk-line);
+  background: var(--sk-bg-sunk) url("/images/hero/last-nodes-light.png") var(--hb-x, 50%) 0 / auto 100% no-repeat;
+  box-shadow: 5px 5px 0 var(--sk-shadow);
+  image-rendering: pixelated;
+}
+
+html.dark-theme .hero-banner {
+  background-image: url("/images/hero/last-nodes-dark.png");
+}
+
+.hero-banner__video {
+  position: absolute;
+  top: 0;
+  left: var(--hb-x, 0);
+  width: auto;
+  max-width: none;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.hero-banner.is-playing .hero-banner__video {
+  opacity: 1;
+}
+
+@media (max-width: 599px) {
+  .hero-banner {
+    height: 135px;
+  }
+}

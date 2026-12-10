@@ -1,0 +1,32 @@
+<div class="hero-banner" role="img" aria-label="Pixel-art loop: a small maintenance unit reads a terminal beside an overgrown relay station, with ruined towers behind.">
+  <video class="hero-banner__video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"
+         data-dark="{{ '/images/hero/last-nodes-dark.mp4' | relative_url }}"
+         data-light="{{ '/images/hero/last-nodes-light.mp4' | relative_url }}"></video>
+</div>
+<script>
+  // The poster is a CSS background chosen by theme; the loop is laid over it once it plays.
+  // No video for prefers-reduced-motion; paused while scrolled out of view.
+  (function () {
+    var box = document.currentScript.previousElementSibling, v = box.querySelector('video');
+    if (!v || !v.canPlayType || !v.canPlayType('video/mp4; codecs="avc1.640028"')) return;
+    var root = document.documentElement, still = window.matchMedia('(prefers-reduced-motion: reduce)'), seen = true;
+    function place() {  // centre the 496:135 frame on a whole px, so the pixels stay sharp
+      box.style.setProperty('--hb-x', Math.floor((box.clientWidth - box.clientHeight * 496 / 135) / 2) + 'px');
+    }
+    function sync() {
+      var src = still.matches ? '' : v.getAttribute(root.classList.contains('dark-theme') ? 'data-dark' : 'data-light');
+      if (v.getAttribute('data-now') !== src) {
+        v.setAttribute('data-now', src);
+        box.classList.remove('is-playing');
+        if (src) v.src = src; else { v.removeAttribute('src'); v.load(); }
+      }
+      if (src && seen) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    }
+    v.addEventListener('playing', function () { box.classList.add('is-playing'); });
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
+    if (still.addEventListener) still.addEventListener('change', sync);
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; sync(); }).observe(box);
+    window.addEventListener('resize', place);
+    place(); sync();
+  })();
+</script>
