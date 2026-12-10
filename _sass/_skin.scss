@@ -5,22 +5,24 @@
    to get the stock theme back.
    ========================================================================== */
 
+/* Departure Mono by Helena Zhang, SIL OFL 1.1 (assets/fonts/OFL-DepartureMono.txt).
+   Drawn on an 11px grid: 11 / 16.5 / 22px are its sharp sizes. */
 @font-face {
-  font-family: "DotGothic16";
+  font-family: "Departure Mono";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/assets/fonts/dotgothic16-latin.woff2") format("woff2");
+  src: url("/assets/fonts/DepartureMono-Regular.woff2") format("woff2");
 }
 
-$pixel: "DotGothic16", $monospace;
+$pixel: "Departure Mono", $monospace;
 
 :root {
   --sk-bg:        #dad4bb;  /* page */
   --sk-bg-raised: #e5e0cc;  /* frames, chips on hover */
   --sk-bg-sunk:   #c5bfa6;  /* sub-section bars, chips */
   --sk-ink:       #3a3832;  /* body text */
-  --sk-ink-soft:  #615e52;  /* secondary text */
+  --sk-ink-soft:  #57544a;  /* secondary text */
   --sk-line:      #a19c86;  /* rules */
   --sk-bar:       #4e4b42;  /* section bar */
   --sk-bar-ink:   #dad4bb;
@@ -92,7 +94,8 @@ body.dark-theme .greedy-nav {
 body.dark-theme .masthead a {
   color: var(--sk-ink) !important;
   font-family: $pixel;
-  letter-spacing: 0.08em;
+  font-size: 14px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -175,6 +178,16 @@ body.dark-theme .masthead .visible-links a:hover {
   }
 }
 
+@include breakpoint(max-width $large) {
+  .greedy-nav {
+    margin-right: 3.2rem; /* room for the theme toggle */
+  }
+
+  .theme-toggle-wrapper {
+    right: 0.6rem;
+  }
+}
+
 /*
    Sidebar
    ========================================================================== */
@@ -190,15 +203,19 @@ body.dark-theme .masthead .visible-links a:hover {
 body .sidebar .author__name {
   color: var(--sk-ink);
   font-family: $pixel;
+  font-size: 22px;
   font-weight: normal;
-  letter-spacing: 0.03em;
 }
 
 .author__bio {
   color: var(--sk-ink-soft);
 }
 
-body .sidebar a {
+body .sidebar .social-icons i {
+  color: inherit;
+}
+
+body .sidebar .author__urls-wrapper a {
   color: var(--sk-ink) !important;
   transition: none;
 
@@ -218,7 +235,8 @@ body.dark-theme .page__content {
   color: var(--sk-ink);
 }
 
-body a {
+body a,
+body.dark-theme a {
   color: var(--sk-link) !important;
 }
 
@@ -265,8 +283,8 @@ html .page__content h1 {
   background: var(--sk-bar);
   box-shadow: 0 4px 0 var(--sk-bg), 0 5px 0 var(--sk-line);
   color: var(--sk-bar-ink);
-  font-size: 1.3em;
-  letter-spacing: 0.12em;
+  font-size: 22px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   counter-increment: sk-section;
 
@@ -290,8 +308,7 @@ html .page__content h2 {
   padding: 0.3em 0.75em;
   background: var(--sk-bg-sunk);
   color: var(--sk-ink);
-  font-size: 1.1em;
-  letter-spacing: 0.05em;
+  font-size: 16.5px;
 
   &:before {
     width: 0.5em;
@@ -317,24 +334,26 @@ html.dark-theme .page__content h2:before {
   color: var(--sk-line);
 }
 
-.page__content li > em:first-child {
+.page__content li > em:first-child,
+.page__content li > p:first-child > em:first-child {
   display: inline-block;
   margin-right: 0.15em;
   padding: 0 0.5em;
   background: var(--sk-bg-sunk);
   color: var(--sk-ink);
   font-family: $pixel;
-  font-size: 0.92em;
+  font-size: 0.86em;
   font-style: normal;
   line-height: 1.35;
   white-space: nowrap;
 }
 
-.page__content li > strong:first-child {
+.page__content li > strong:first-child,
+.page__content li > p:first-child > strong:first-child {
   color: var(--sk-accent);
   font-family: $pixel;
+  font-size: 0.86em;
   font-weight: normal;
-  letter-spacing: 0.02em;
 }
 
 /* paper cards */
@@ -355,7 +374,9 @@ body.dark-theme .paper-box {
   box-shadow: 3px 3px 0 var(--sk-shadow);
   color: var(--sk-hl-ink);
   font-family: $pixel;
+  font-size: 11px;
   letter-spacing: 0.08em;
+  line-height: 1.6;
 }
 
 hr {

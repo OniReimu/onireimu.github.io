@@ -24,7 +24,7 @@ I have expertise in the reliability, trust, and scalability of data management s
 If you are interested in my research and keen to collaborate or discuss potential PhD opportunities, please feel free to contact me via email. Much welcome!
 
 
-# 🔥 News
+# News
 - *15.10.2025*: &nbsp;🌟 We’re beyond excited! 🌟
 Absolutely thrilled to share that our paper, [Split Unlearning](https://dl.acm.org/doi/10.1145/3719027.3744787), has been recongized with the 🏆 **Distinguished Paper Award** at **ACM CCS'25**!
 - *24.06.2025*: &nbsp;🎉🎉 Thrilled to announce that our paper, [Is Your AI Truly Yours? Leveraging Blockchain for Copyrights, Provenance, and Lineage](https://ieeexplore.ieee.org/document/11071388), has been accepted by **IEEE Transactions on Service Computing (TSC)**!
@@ -35,9 +35,9 @@ Absolutely thrilled to share that our paper, [Split Unlearning](https://dl.acm.o
 - *17.02.2025*: &nbsp;🎉🎉 Thrilled to announce that our paper, [Understanding DAOs: An Empirical Study on Governance Dynamics](https://ieeexplore.ieee.org/document/10891558), has been published online in **IEEE Transactions on Computational Social Systems (TCSS)**!
 - *04.01.2025*: &nbsp;🎉🎉 Thrilled to announce that our paper, [CAN-Trace Attack: Exploit CAN Messages to Uncover Driving Trajectories](https://ieeexplore.ieee.org/abstract/document/10858595), has been accepted by **IEEE Transactions on Intelligent Transportation Systems (TITS)**! Congrats to my PhD student, [Xiaojie Lin](https://scholar.google.com/citations?user=TH9WESkAAAAJ)!
 
-# 📝 Publications
+# Publications
 
-## 👾 AI, AI-Cybersecurity, AI4Blockchain, Blockchain4AI
+## AI, AI-Cybersecurity, AI4Blockchain, Blockchain4AI
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">CCS'25</div><img src='images/paper_split.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
@@ -103,7 +103,7 @@ Xiao Liu, Mingyuan Li, **Guangsheng Yu**, et al.
 
 - **[Computer Networks]** [TBDD: A New Trust-based, DRL-driven Framework for Blockchain Sharding in IoT](https://www.sciencedirect.com/science/article/pii/S1389128624001750), Zixu Zhang, **Guangsheng Yu**, et al. 2024.
 
-## 💰 Blockchain and Web3
+## Blockchain and Web3
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">TEM</div><img src='images/paper_abe.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
@@ -164,7 +164,7 @@ Xiao Liu, Mingyuan Li, **Guangsheng Yu**, et al.
 
 - **[GLOBECOM'18]** [An Optimized Round-Robin Scheduling of Speakers for Peers-to-Peers-Based Byzantine Faulty Tolerance](https://ieeexplore.ieee.org/abstract/document/8644251), **Guangsheng Yu**, Xu Wang, Xuan Zha, et al.
 
-## 🚗 Applied Cybersecurity
+## Applied Cybersecurity
 
 - **[TITS]** [CAN-Trace Attack: Exploit CAN Messages to Uncover Driving Trajectories](https://ieeexplore.ieee.org/abstract/document/10858595), Xiaojie Lin, Baihe Ma, Xu Wang, **Guangsheng Yu**, et al. 2025.
 
@@ -174,18 +174,18 @@ Xiao Liu, Mingyuan Li, **Guangsheng Yu**, et al.
 
 
 
-# 🎖 Honors and Awards
+# Honors and Awards
 - *15.10.2025* [Split Unlearning](https://dl.acm.org/doi/10.1145/3719027.3744787) (ACM CCS'25, 🏆 Distinguished Paper Award)
 
 
-# 📖 Standards
+# Standards
 
 **We are deeply involved in the Ethereum community, contributing, collaborating, and growing together with this amazing ecosystem! 🚀✨💎🙌 #Ethereum**
 
 - [[*ERC-5521*](https://eips.ethereum.org/EIPS/eip-5521)][[Webpage](https://www.r-nft.io)][[Doc](https://arxiv.org/pdf/2210.10910)], Referable NFT, Finalized!!!
 - [[*ERC-7634*](https://eips.ethereum.org/EIPS/eip-7634)], Limited transfer count NFT, Finalized!!!
 
-# 💻 Teaching
+# Teaching
 
 - *Coord./Lect./Tut.*, 41900/42000 Cryptography, University of Technology Sydney. Large-scale course with over 450 students.
 - *Coord./Lect./Tut.*, 48436/32309 Digital Forensics, University of Technology Sydney. Advanced course for Forensic students (Cybersecurity-oriented).
@@ -195,7 +195,7 @@ Xiao Liu, Mingyuan Li, **Guangsheng Yu**, et al.
 - *Tut.*, 43010 Cyber Threat Intelligence and Incident Response, University of Technology Sydney. SecOps course collaborated with [ThreatDefense](https://www.threatdefence.com).
 - *Curric. Des.*, 43030 Professional Practice in Computing (Cybersecurity), University of Technology Sydney. Aimed for 500 students in two years.
 
-# 💬 Invited Talks
+# Invited Talks
 - *2025.12*, Talk on “PoLO: Proof-of-Learning and Proof-of-Ownership at Once with Chained Watermark”, CRWA Meetup Melbourne.
 - *2025.12*, Talk on “Split Unlearning”, CSIRO Data61.
 - *2025.10*, Talk on “Split Unlearning”, ACM CCS Meetup Taipei.
