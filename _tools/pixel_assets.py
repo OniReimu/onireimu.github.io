@@ -16,25 +16,13 @@ OUT = "images/skin"
 AVATAR = "images/Author_GuangshengYu.png"
 
 
-# ---- avatar: 4-tone ordered dither, one palette per theme ---------------------------------
+# ---- avatar: the photo cut down to a 32-colour pixel portrait (its own colours, so skin stays warm) ----
 def avatar():
-    pal = {"light": ["#3a3832", "#6f6b5e", "#a8a38d", "#e5e0cc"],
-           "dark": ["#0f141c", "#1f4650", "#46918f", "#a9e8e2"]}
-    b4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
-    im = ImageOps.grayscale(Image.open(AVATAR).convert("RGB"))
+    im = Image.open(AVATAR).convert("RGB")
     # lg is shown at 2x on wide screens; sm at 2x in the narrow sidebar and at 1x on phones
-    for name, (w, h) in {"lg": (82, 109), "sm": (63, 84)}.items():
-        g = ImageOps.fit(im, (w, h), Image.LANCZOS)
-        g = ImageEnhance.Contrast(ImageOps.autocontrast(g, cutoff=1)).enhance(1.15)
-        idx = Image.new("P", (w, h))
-        for y in range(h):
-            for x in range(w):
-                v = g.getpixel((x, y)) / 255 * 3
-                idx.putpixel((x, y), min(3, int(v) + ((v - int(v)) > (b4[y % 4][x % 4] + 0.5) / 16)))
-        for theme, cols in pal.items():
-            out = idx.copy()
-            out.putpalette([int(c[i:i + 2], 16) for c in cols for i in (1, 3, 5)])
-            out.save(f"{OUT}/avatar-{name}-{theme}.png", optimize=True, bits=2)
+    for name, size in {"lg": (82, 109), "sm": (63, 84)}.items():
+        g = ImageEnhance.Contrast(ImageOps.fit(im, size, Image.LANCZOS)).enhance(1.1)
+        g.quantize(colors=32, method=Image.MEDIANCUT, dither=Image.NONE).save(f"{OUT}/avatar-{name}.png", optimize=True)
 
 
 # ---- footer skyline: alpha masks, tinted in CSS; drawn at 1x, saved at 2x ------------------

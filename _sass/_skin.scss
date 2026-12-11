@@ -213,8 +213,8 @@ body.dark-theme .masthead .visible-links a:hover {
    Sidebar
    ========================================================================== */
 
-/* The avatar as an ID card: a dithered still (images/skin/avatar-*.png, from
-   _tools/pixel_assets.py) that wipes away to the photo on hover, focus or tap.
+/* The avatar as an ID card: a 32-colour pixel portrait (images/skin/avatar-*.png,
+   from _tools/pixel_assets.py) that wipes away to the photo on hover, focus or tap.
    The frame is sized so the still sits at a whole-number scale: 63x84 at 1x on
    phones and 2x in the narrow sidebar, 82x109 at 2x in the wide one. */
 .author__id {
@@ -275,26 +275,18 @@ body.dark-theme .masthead .visible-links a:hover {
   right: 4px;
   bottom: 4px;
   left: 4px;
-  background: var(--sk-bg-raised) url("/images/skin/avatar-sm-light.png") 50% 50% / 63px 84px no-repeat;
+  background: var(--sk-bg-raised) url("/images/skin/avatar-sm.png") 50% 50% / 63px 84px no-repeat;
   image-rendering: pixelated;
   clip-path: inset(0);
   transition: clip-path 0.4s steps(8);
-
-  html.dark-theme & {
-    background-image: url("/images/skin/avatar-sm-dark.png");
-  }
 
   @include breakpoint($large) {
     background-size: 126px 168px;
   }
 
   @include breakpoint($x-large) {
-    background-image: url("/images/skin/avatar-lg-light.png");
+    background-image: url("/images/skin/avatar-lg.png");
     background-size: 164px 218px;
-
-    html.dark-theme & {
-      background-image: url("/images/skin/avatar-lg-dark.png");
-    }
   }
 }
 
