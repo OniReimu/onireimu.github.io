@@ -25,6 +25,7 @@ author:
   avatar           : "images/Author_GuangshengYu.png"
   bio              : "University of Technology Sydney"
   location         : "Sydney, Australia"
+  group            : "https://utscyber.com/"   # research group homepage (UTSCybeR)
   employer         :
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=oMUYCk0AAAAJ"

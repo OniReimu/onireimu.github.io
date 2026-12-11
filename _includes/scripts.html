@@ -14,12 +14,9 @@
       return;
     }
     
-    // Check for saved theme preference or prefer-color-scheme
+    // Light unless the visitor picked dark with the toggle
     function getThemePreference() {
-      if (localStorage.getItem('theme')) {
-        return localStorage.getItem('theme');
-      }
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      return localStorage.getItem('theme-choice') || 'light';
     }
     
     // Apply the theme
@@ -35,7 +32,6 @@
         themeIcon.className = ''; // Clear existing classes
         themeIcon.classList.add('fas', 'fa-moon');
       }
-      localStorage.setItem('theme', theme);
     }
     
     // Initialize theme
@@ -46,8 +42,8 @@
     themeToggle.addEventListener('click', function(e) {
       e.preventDefault();
       e.stopPropagation();
-      const currentTheme = localStorage.getItem('theme') || 'light';
-      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      const newTheme = document.documentElement.classList.contains('dark-theme') ? 'light' : 'dark';
+      localStorage.setItem('theme-choice', newTheme);
       setTheme(newTheme);
     });
   });

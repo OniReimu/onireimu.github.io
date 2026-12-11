@@ -8,9 +8,8 @@ layout: compress
     <!-- Apply theme early to prevent flash -->
     <script>
       (function() {
-        // Check for saved theme preference
-        const savedTheme = localStorage.getItem('theme') || 
-          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        // Light unless the visitor picked dark with the toggle
+        const savedTheme = localStorage.getItem('theme-choice') || 'light';
         
         // Apply theme class to document immediately
         if (savedTheme === 'dark') {
