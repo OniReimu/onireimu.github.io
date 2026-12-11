@@ -1,7 +1,9 @@
 {%- comment -%}
   News, newest first: paper news (the `news:` field in _data/publications.yml) merged with _data/news.yml.
   Each item gets a sort key "YYYYMMDD|source|index"; keys are sorted and then looked up again.
+  The first `limit` items (default 5) are shown; the rest are folded under "More news".
 {%- endcomment -%}
+{%- assign limit = include.limit | default: 5 -%}
 {%- assign keys = "" | split: "" -%}
 {%- for p in site.data.publications -%}{%- if p.news -%}
 {%- capture k -%}{{ p.news.date | date: "%Y%m%d" }}|p|{{ forloop.index0 }}{%- endcapture -%}
@@ -13,6 +15,12 @@
 {%- endfor -%}
 {%- assign keys = keys | sort | reverse -%}
 {%- for k in keys -%}
+{%- if forloop.index0 == limit %}
+
+<details class="sk-more" markdown="1">
+<summary>More news</summary>
+
+{%- endif -%}
 {%- assign f = k | split: "|" -%}
 {%- assign i = f[2] | plus: 0 -%}
 {%- if f[1] == "p" -%}
@@ -23,3 +31,7 @@
 - *{{ n.date | date: "%d.%m.%Y" }}*: &nbsp;{{ n.text }}
 {%- endif -%}
 {%- endfor %}
+{% if keys.size > limit %}
+
+</details>
+{% endif %}

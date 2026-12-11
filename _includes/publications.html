@@ -1,11 +1,14 @@
 {%- comment -%}
-  Lists the papers of one section from _data/publications.yml: cards (entries with an image) first,
-  then one-line entries, each in file order. Usage: {% include publications.html section="ai" %}
+  Lists papers from _data/publications.yml: cards (entries with an image) first, then one-line
+  entries, each in file order. section="ai" keeps one section; selected=true keeps `selected:` papers.
+  Usage: {% include publications.html section="ai" %}  or  {% include publications.html selected=true %}
 {%- endcomment -%}
-{%- assign papers = site.data.publications | where: "section", include.section -%}
+{%- assign papers = site.data.publications -%}
+{%- if include.section -%}{%- assign papers = papers | where: "section", include.section -%}{%- endif -%}
+{%- if include.selected -%}{%- assign papers = papers | where_exp: "p", "p.selected" -%}{%- endif -%}
 {%- for p in papers -%}{%- if p.image -%}
 {%- assign authors = p.authors | replace: "Guangsheng Yu", "**Guangsheng Yu**" -%}
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">{{ p.venue }}</div><img src='{{ p.image }}' alt="{{ p.title | escape }}" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">{{ p.venue }}</div><img src='{{ p.image | relative_url }}' alt="{{ p.title | escape }}" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [{{ p.title }}]({{ p.link }}){% if p.award %} 🏆 **({{ p.award }})**{% endif %}

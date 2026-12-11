@@ -1,7 +1,8 @@
 # Publications: one entry per paper, shown in file order within each section.
 # To add a paper, copy an entry to the top of its section here.
 #
-#   section  ai | blockchain | applied   (which "Publications" subsection it appears in)
+#   section  ai | blockchain | applied   (which subsection of the full list at /publications/)
+#   selected optional; true also shows the paper under "Selected Publications" on the homepage
 #   venue    short tag shown in brackets or on the card badge, e.g. "TIFS" or "CCS'25"
 #   title, link
 #   authors  as printed; "Guangsheng Yu" is bolded automatically
@@ -20,6 +21,7 @@
 - section: ai
   venue: "KDD'26"
   title: "CFLight: Enhancing Safety with Traffic Signal Control through Counterfactual Learning"
+  selected: true
   link: "https://arxiv.org/abs/2512.09368"
   authors: "Mingyuan Li, Chunyu Liu, Zhuojun Li, Xiao Liu, Guangsheng Yu, et al."
   news:
@@ -29,6 +31,7 @@
 - section: ai
   venue: "CCS'25"
   title: "Split Unlearning"
+  selected: true
   link: "https://dl.acm.org/doi/10.1145/3719027.3744787"
   authors: "Guangsheng Yu, Yanna Jiang, Qin Wang, Xu Wang, Baihe Ma, Caijun Sun, Wei Ni, Ren Ping Liu."
   image: "images/paper_split.png"
@@ -39,6 +42,7 @@
 - section: ai
   venue: "TNNLS"
   title: "IronForge: An Open, Secure, Fair, Decentralized Federated Learning"
+  selected: true
   link: "https://ieeexplore.ieee.org/abstract/document/10323597"
   authors: "Guangsheng Yu, Xu Wang, Caijun Sun, Qin Wang, Ping Yu, Wei Ni, Ren Ping Liu."
   image: "images/paper_ironforge.png"
@@ -48,6 +52,7 @@
 - section: ai
   venue: "ICML'25"
   title: "RobustLight: Improving Robustness via Diffusion Reinforcement Learning for Traffic Signal Control"
+  selected: true
   link: "https://openreview.net/forum?id=YGjd2xw98G"
   authors: "Mingyuan Li, Jiahao Wang, Guangsheng Yu, et al."
   image: "images/paper_robustlight.png"
@@ -60,6 +65,7 @@
 - section: ai
   venue: "TIFS"
   title: "Parallel Unlearning in Inherited Model Networks"
+  selected: true
   link: "https://ieeexplore.ieee.org/document/11224866"
   authors: "Xiao Liu, Mingyuan Li, Guangsheng Yu, et al."
   image: "images/paper_fisher.png"
@@ -140,6 +146,7 @@
 - section: blockchain
   venue: "TEM"
   title: "Enabling Attribute Revocation for Fine-Grained Access Control in Blockchain-IoT Systems"
+  selected: true
   link: "https://ieeexplore.ieee.org/abstract/document/8989788"
   authors: "Guangsheng Yu, Xuan Zha, Xu Wang, Wei Ni, Kan Yu, Ping Yu, J. Andrew Zhang, Ren Ping Liu, Y. Jay Guo."
   image: "images/paper_abe.png"
@@ -147,6 +154,7 @@
 - section: blockchain
   venue: "TCSS"
   title: "Toward Web3 Applications: Easing the Access and Transition"
+  selected: true
   link: "https://ieeexplore.ieee.org/abstract/document/10505933"
   authors: "Guangsheng Yu, Xu Wang, Qin Wang, Tingting Bi, Yifei Dong, Ren Ping Liu, Nektarios Georgalas, Andrew Reeves."
   image: "images/paper_servicenow.png"

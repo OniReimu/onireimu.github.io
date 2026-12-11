@@ -22,19 +22,10 @@ If you are interested in my research and keen to collaborate or discuss potentia
 # News
 {% include news.html %}
 
-# Publications
+# Selected Publications
 
-## AI, AI-Cybersecurity, AI4Blockchain, Blockchain4AI
-
-{% include publications.html section="ai" %}
-
-## Blockchain and Web3
-
-{% include publications.html section="blockchain" %}
-
-## Applied Cybersecurity
-
-{% include publications.html section="applied" %}
+{% include publications.html selected=true %}
+<a class="sk-more" href="{{ '/publications/' | relative_url }}">Full publication list →</a>
 
 # Honors and Awards
 - *15.10.2025* [Split Unlearning](https://dl.acm.org/doi/10.1145/3719027.3744787) (ACM CCS'25, 🏆 Distinguished Paper Award)

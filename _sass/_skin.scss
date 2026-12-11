@@ -389,6 +389,31 @@ hr {
   border-top: 1px dashed var(--sk-line);
 }
 
+/* "More news" fold and "Full publication list" link */
+html .page__content .sk-more > summary,
+html .page__content a.sk-more {
+  display: inline-block;
+  margin: 0.2em 0 1em;
+  padding: 0 0.7em;
+  background: var(--sk-bg-sunk);
+  box-shadow: 3px 3px 0 var(--sk-shadow);
+  color: var(--sk-ink) !important; // beats body.dark-theme a
+  font-family: $pixel;
+  font-size: 0.86em;
+  line-height: 1.8;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+.page__content .sk-more > summary::-webkit-details-marker { display: none; }
+.page__content .sk-more > summary::before { content: "+ "; }
+.page__content .sk-more[open] > summary::before { content: "\2212  "; }
+html .page__content .sk-more > summary:hover,
+html .page__content a.sk-more:hover {
+  background: var(--sk-hl);
+  color: var(--sk-hl-ink) !important;
+}
+
 /* Google Scholar citation count (filled by _includes/fetch_google_scholar_stats.html) */
 .page__content a.gs-cite {
   display: inline-flex;
