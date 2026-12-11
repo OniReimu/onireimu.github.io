@@ -33,7 +33,7 @@ If you are interested in my research and keen to collaborate or discuss potentia
 
 # Funding
 
-- *Lead CI*, [Digital Finance CRC](https://dfcrc.com.au) Scholarship: Blockchain & Distributed Ledger Technologies Tokenization (PRO24-19430). AUD 70K PhD scholarship over 3 years.
+- *Lead CI*, [Digital Finance CRC](https://dfcrc.com.au) Scholarship: Blockchain & Distributed Ledger Technologies Tokenization (PRO24-19430). AUD 210K PhD scholarship.
 
 # Standards
 
