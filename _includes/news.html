@@ -31,7 +31,7 @@
 {%- assign i = 9999 | minus: f[2] -%}
 {%- if f[1] == "p" -%}
 {%- assign p = site.data.publications[i] %}
-- *{{ p.news.date | date: "%d.%m.%Y" }}*: &nbsp;🎉🎉 Thrilled to announce that our paper, [{{ p.title }}]({{ p.link }}), has been {{ p.news.status | default: "accepted by" }} **{{ p.news.venue }}**!{{ p.news.extra }}
+- *{{ p.news.date | date: "%d.%m.%Y" }}*: &nbsp;[{{ p.title }}]({{ p.link }}) {{ p.news.status | default: "accepted by" }} **{{ p.news.venue }}**.{{ p.news.extra }}
 {%- else -%}
 {%- assign n = site.data.news[i] %}
 - *{{ n.date | date: "%d.%m.%Y" }}*: &nbsp;{{ n.text }}

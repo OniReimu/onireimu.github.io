@@ -288,7 +288,7 @@ body .sidebar .author__name {
     margin-top: 22px;
   }
 
-  /* a cursor that blinks a few times after load, then goes */
+  /* a cursor that blinks a few times after load, then stays solid */
   &:after {
     content: "";
     display: inline-block;
@@ -297,7 +297,7 @@ body .sidebar .author__name {
     margin-left: 0.3em;
     vertical-align: -0.05em;
     background: currentColor;
-    animation: sk-cursor 1s steps(1) 6 both;
+    animation: sk-cursor 1s steps(1) 6;
   }
 }
 
@@ -866,6 +866,6 @@ html .page__content .sk-404 h1:after {
   }
 
   body .sidebar .author__name:after {
-    content: none;
+    animation: none;
   }
 }
