@@ -19,6 +19,17 @@
 # ---- AI, AI-Cybersecurity, AI4Blockchain, Blockchain4AI ----
 
 - section: ai
+  venue: "TSC"
+  title: "PlanTwin: Privacy-Preserving Planning Abstractions for Cloud-Assisted LLM Agents"
+  selected: true
+  link: "https://ieeexplore.ieee.org/document/11531130"
+  authors: "Guangsheng Yu, Qin Wang, Rui Lang, Shuai Su, Xu Wang."
+  image: "images/paper_plantwin.png"
+  news:
+    date: 2026-05-20
+    venue: "IEEE Transactions on Services Computing (TSC)"
+
+- section: ai
   venue: "KDD'26"
   title: "CFLight: Enhancing Safety with Traffic Signal Control through Counterfactual Learning"
   selected: true
