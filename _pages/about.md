@@ -42,7 +42,7 @@ If you are interested in my research and keen to collaborate or discuss potentia
 
 # Teaching
 
-- *Coord./Lect./Tut.*, 41900/42000 Cryptography, University of Technology Sydney. Large-scale course with over 450 students.
+- *Coord./Lect./Tut.*, 41900/42000 Cryptography, University of Technology Sydney. Large-scale course with over 600 students.
 - *Coord./Lect./Tut.*, 48436/32309 Digital Forensics, University of Technology Sydney. Advanced course for Forensic students (Cybersecurity-oriented).
 - *Coord./Lect./Tut.*, 41092 Network Fundamentals, University of Technology Sydney. Fundamentals course for all Cybersecurity students.
 - *Coord./Lect.*, 65325 Digital Trace and Identity, University of Technology Sydney. Core course for Forensic students (Forensic-oriented).
