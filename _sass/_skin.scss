@@ -213,29 +213,20 @@ body.dark-theme .masthead .visible-links a:hover {
    Sidebar
    ========================================================================== */
 
-/* The avatar as an ID card: a 32-colour pixel portrait (images/skin/avatar-*.png,
-   from _tools/pixel_assets.py) that wipes away to the photo on hover, focus or tap.
-   The frame is sized so the still sits at a whole-number scale: 63x84 at 1x on
-   phones and 2x in the narrow sidebar, 82x109 at 2x in the wide one. */
+/* The avatar as an ID card: the photo in a hard-edged frame with corner marks and a tag */
 .author__id {
   position: relative;
   display: block;
   box-sizing: border-box;
-  width: 73px;
-  height: 94px;
+  width: 75px;
+  max-width: 175px;
   padding: 4px;
   border: 1px solid var(--sk-ink);
   background: var(--sk-bg-raised);
   box-shadow: 5px 5px 0 var(--sk-shadow);
 
   @include breakpoint($large) {
-    width: 136px;
-    height: 178px;
-  }
-
-  @include breakpoint($x-large) {
-    width: 174px;
-    height: 228px;
+    width: auto;
   }
 
   img {
@@ -243,11 +234,9 @@ body.dark-theme .masthead .visible-links a:hover {
     width: 100%;
     min-width: 0;
     max-width: none;
-    height: 100%;
     padding: 0;
     border: 0;
     border-radius: 0;
-    object-fit: cover;
   }
 
   /* corner marks */
@@ -267,32 +256,6 @@ body.dark-theme .masthead .visible-links a:hover {
     background-repeat: no-repeat;
     pointer-events: none;
   }
-}
-
-.author__id-px {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  bottom: 4px;
-  left: 4px;
-  background: var(--sk-bg-raised) url("/images/skin/avatar-sm.png") 50% 50% / 63px 84px no-repeat;
-  image-rendering: pixelated;
-  clip-path: inset(0);
-  transition: clip-path 0.4s steps(8);
-
-  @include breakpoint($large) {
-    background-size: 126px 168px;
-  }
-
-  @include breakpoint($x-large) {
-    background-image: url("/images/skin/avatar-lg.png");
-    background-size: 164px 218px;
-  }
-}
-
-.author__id:hover .author__id-px,
-.author__id:focus .author__id-px {
-  clip-path: inset(100% 0 0 0);
 }
 
 .author__id-tag {
@@ -823,9 +786,5 @@ html .page__content .sk-404 h1:after {
 
   body .sidebar .author__name:after {
     content: none;
-  }
-
-  .author__id-px {
-    transition: none;
   }
 }

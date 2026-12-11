@@ -4,25 +4,14 @@
 # ///
 """Pixel-art assets for the skin (_sass/_skin.scss). Run from the repo root:
 
-    uv run _tools/pixel_assets.py avatar    # images/skin/avatar-*.png, from the photo in _config.yml
     uv run _tools/pixel_assets.py footer    # images/skin/sky-*.png and noise.png
     uv run _tools/pixel_assets.py icons     # prints the $sk-icons map to paste into _sass/_skin.scss
 """
 import random
 import sys
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image
 
 OUT = "images/skin"
-AVATAR = "images/Author_GuangshengYu.png"
-
-
-# ---- avatar: the photo cut down to a 32-colour pixel portrait (its own colours, so skin stays warm) ----
-def avatar():
-    im = Image.open(AVATAR).convert("RGB")
-    # lg is shown at 2x on wide screens; sm at 2x in the narrow sidebar and at 1x on phones
-    for name, size in {"lg": (82, 109), "sm": (63, 84)}.items():
-        g = ImageEnhance.Contrast(ImageOps.fit(im, size, Image.LANCZOS)).enhance(1.1)
-        g.quantize(colors=32, method=Image.MEDIANCUT, dither=Image.NONE).save(f"{OUT}/avatar-{name}.png", optimize=True)
 
 
 # ---- footer skyline: alpha masks, tinted in CSS; drawn at 1x, saved at 2x ------------------
@@ -207,4 +196,4 @@ def icons():
 
 
 if __name__ == "__main__":
-    {"avatar": avatar, "footer": footer, "icons": icons}[sys.argv[1]]()
+    {"footer": footer, "icons": icons}[sys.argv[1]]()
