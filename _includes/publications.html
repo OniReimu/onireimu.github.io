@@ -1,0 +1,25 @@
+{%- comment -%}
+  Lists the papers of one section from _data/publications.yml: cards (entries with an image) first,
+  then one-line entries, each in file order. Usage: {% include publications.html section="ai" %}
+{%- endcomment -%}
+{%- assign papers = site.data.publications | where: "section", include.section -%}
+{%- for p in papers -%}{%- if p.image -%}
+{%- assign authors = p.authors | replace: "Guangsheng Yu", "**Guangsheng Yu**" -%}
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">{{ p.venue }}</div><img src='{{ p.image }}' alt="{{ p.title | escape }}" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[{{ p.title }}]({{ p.link }}){% if p.award %} 🏆 **({{ p.award }})**{% endif %}
+
+{{ authors }}
+
+{% for n in p.notes %}- {{ n }}
+{% endfor %}</div>
+</div>
+
+{% endif -%}{%- endfor -%}
+{%- for p in papers -%}{%- unless p.image -%}
+{%- assign authors = p.authors | replace: "Guangsheng Yu", "**Guangsheng Yu**" -%}
+{%- assign last = p.authors | slice: -1 -%}
+- **[{{ p.venue }}]** [{{ p.title }}]({{ p.link }}), {{ authors }}{% if p.year %}{% if last == "." %} {% else %}. {% endif %}{{ p.year }}.{% elsif last != "." %}.{% endif %}
+
+{% endunless -%}{%- endfor -%}

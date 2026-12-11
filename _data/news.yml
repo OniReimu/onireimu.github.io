@@ -1,0 +1,7 @@
+# News that is not a paper acceptance. Paper news comes from the `news:` field in publications.yml.
+# Both lists are merged and shown newest first.
+#   date: YYYY-MM-DD
+#   text: Markdown, one line
+
+- date: 2025-10-15
+  text: "🌟 We’re beyond excited! 🌟 Absolutely thrilled to share that our paper, [Split Unlearning](https://dl.acm.org/doi/10.1145/3719027.3744787), has been recognized with the 🏆 **Distinguished Paper Award** at **ACM CCS'25**!"

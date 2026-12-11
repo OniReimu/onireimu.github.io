@@ -1,0 +1,306 @@
+# Publications: one entry per paper, shown in file order within each section.
+# To add a paper, copy an entry to the top of its section here.
+#
+#   section  ai | blockchain | applied   (which "Publications" subsection it appears in)
+#   venue    short tag shown in brackets or on the card badge, e.g. "TIFS" or "CCS'25"
+#   title, link
+#   authors  as printed; "Guangsheng Yu" is bolded automatically
+#   year     optional; printed after the authors in the one-line form
+#   image    optional; turns the entry into a card with this picture
+#   award    optional; printed after the title, e.g. "Distinguished Paper Award"
+#   notes    optional list of one-line remarks (Markdown), shown on cards
+#   news     optional; also lists the paper under News:
+#              date: 2025-06-24          (YYYY-MM-DD)
+#              venue: full venue name, e.g. "IEEE Transactions on Information Forensics & Security (TIFS)"
+#              status: "accepted by" (default) or e.g. "published online in"
+#              extra: optional Markdown appended after the sentence
+
+# ---- AI, AI-Cybersecurity, AI4Blockchain, Blockchain4AI ----
+
+- section: ai
+  venue: "CCS'25"
+  title: "Split Unlearning"
+  link: "https://dl.acm.org/doi/10.1145/3719027.3744787"
+  authors: "Guangsheng Yu, Yanna Jiang, Qin Wang, Xu Wang, Baihe Ma, Caijun Sun, Wei Ni, Ren Ping Liu."
+  image: "images/paper_split.png"
+  award: "Distinguished Paper Award"
+  notes:
+    - "This work is the first to propose, implement, and evaluate a practical unlearning framework for split learning."
+
+- section: ai
+  venue: "TNNLS"
+  title: "IronForge: An Open, Secure, Fair, Decentralized Federated Learning"
+  link: "https://ieeexplore.ieee.org/abstract/document/10323597"
+  authors: "Guangsheng Yu, Xu Wang, Caijun Sun, Qin Wang, Ping Yu, Wei Ni, Ren Ping Liu."
+  image: "images/paper_ironforge.png"
+  notes:
+    - "This work is an implementation of [*ERC-5521*](https://eips.ethereum.org/EIPS/eip-5521) in an AI context."
+
+- section: ai
+  venue: "ICML'25"
+  title: "RobustLight: Improving Robustness via Diffusion Reinforcement Learning for Traffic Signal Control"
+  link: "https://openreview.net/forum?id=YGjd2xw98G"
+  authors: "Mingyuan Li, Jiahao Wang, Guangsheng Yu, et al."
+  image: "images/paper_robustlight.png"
+  notes:
+    - "This work makes novel use of diffusion models to address adversarial attacks and missing data in real-world traffic signal control systems."
+  news:
+    date: 2025-05-01
+    venue: "ICML'25"
+
+- section: ai
+  venue: "TIFS"
+  title: "Parallel Unlearning in Inherited Model Networks"
+  link: "https://ieeexplore.ieee.org/document/11224866"
+  authors: "Xiao Liu, Mingyuan Li, Guangsheng Yu, et al."
+  image: "images/paper_fisher.png"
+  notes:
+    - "This work is the first-ever to achieve fully parallel unlearning across models that are interlinked."
+
+- section: ai
+  venue: "TIFS"
+  title: "BlockFUL: Enabling Unlearning in Blockchained Federated Learning"
+  link: "https://ieeexplore.ieee.org/document/11050955"
+  authors: "Xiao Liu, Mingyuan Li, Guangsheng Yu, Xu Wang, et al."
+  year: 2025
+  news:
+    date: 2025-06-16
+    venue: "IEEE Transactions on Information Forensics & Security (TIFS)"
+
+- section: ai
+  venue: "TSC"
+  title: "Is Your AI Truly Yours? Leveraging Blockchain for Copyrights, Provenance, and Lineage"
+  link: "https://ieeexplore.ieee.org/document/11071388"
+  authors: "Qin Wang, Guangsheng Yu, et al."
+  year: 2025
+  news:
+    date: 2025-06-24
+    venue: "IEEE Transactions on Services Computing (TSC)"
+
+- section: ai
+  venue: "TOMM"
+  title: "NNFMAC: A Neural Network Fingerprinting-based Model Authentication Code Scheme"
+  link: "https://dl.acm.org/doi/10.1145/3778121"
+  authors: "Haiyu Deng, Xu Wang, Guangsheng Yu, et al."
+  year: 2025
+
+- section: ai
+  venue: "FGCS"
+  title: "TDML - A Trustworthy Distributed Machine Learning Framework"
+  link: "https://www.sciencedirect.com/science/article/abs/pii/S0167739X25002468"
+  authors: "Zhen Wang, Qin Wang, Guangsheng Yu, Shiping Chen"
+  year: 2025
+
+- section: ai
+  venue: "TSMC"
+  title: "Adaptive Resource Scheduling in Permissionless Sharded-Blockchains: A Decentralized Multiagent Reinforcement Learning Approach"
+  link: "https://ieeexplore.ieee.org/abstract/document/10201805"
+  authors: "Guangsheng Yu, Xu Wang, et al."
+  year: 2023
+
+- section: ai
+  venue: "TIST"
+  title: "Obfuscating the Dataset: Impacts and Applications"
+  link: "https://dl.acm.org/doi/abs/10.1145/3597936"
+  authors: "Guangsheng Yu, Xu Wang, et al."
+  year: 2023
+
+- section: ai
+  venue: "Neurocomputing"
+  title: "Preventing harm to the rare in combating the malicious: A filtering-and-voting framework with adaptive aggregation in federated learning"
+  link: "https://www.sciencedirect.com/science/article/pii/S0925231224010889"
+  authors: "Yanna Jiang, Baihe Ma, Xu Wang, Guangsheng Yu, et al."
+  year: 2024
+
+- section: ai
+  venue: "CSUR"
+  title: "Blockchained Federated Learning for Internet of Things: A Comprehensive Survey"
+  link: "https://dl.acm.org/doi/full/10.1145/3659099"
+  authors: "Yanna Jiang, Baihe Ma, Xu Wang, Guangsheng Yu, et al."
+  year: 2024
+
+- section: ai
+  venue: "Computer Networks"
+  title: "TBDD: A New Trust-based, DRL-driven Framework for Blockchain Sharding in IoT"
+  link: "https://www.sciencedirect.com/science/article/pii/S1389128624001750"
+  authors: "Zixu Zhang, Guangsheng Yu, et al."
+  year: 2024
+
+# ---- Blockchain and Web3 ----
+
+- section: blockchain
+  venue: "TEM"
+  title: "Enabling Attribute Revocation for Fine-Grained Access Control in Blockchain-IoT Systems"
+  link: "https://ieeexplore.ieee.org/abstract/document/8989788"
+  authors: "Guangsheng Yu, Xuan Zha, Xu Wang, Wei Ni, Kan Yu, Ping Yu, J. Andrew Zhang, Ren Ping Liu, Y. Jay Guo."
+  image: "images/paper_abe.png"
+
+- section: blockchain
+  venue: "TCSS"
+  title: "Toward Web3 Applications: Easing the Access and Transition"
+  link: "https://ieeexplore.ieee.org/abstract/document/10505933"
+  authors: "Guangsheng Yu, Xu Wang, Qin Wang, Tingting Bi, Yifei Dong, Ren Ping Liu, Nektarios Georgalas, Andrew Reeves."
+  image: "images/paper_servicenow.png"
+  notes:
+    - "This work is collaborated with [British Telecom](https://www.bt.com)."
+
+- section: blockchain
+  venue: "TSC"
+  title: "Maximizing NFT Incentives: References Make You Rich"
+  link: "https://ieeexplore.ieee.org/abstract/document/11031201"
+  authors: "Guangsheng Yu, Qin Wang, et al."
+  year: 2025
+  news:
+    date: 2025-05-25
+    venue: "IEEE Transactions on Services Computing (TSC)"
+
+- section: blockchain
+  venue: "TCSS"
+  title: "Understanding BRC-20: Hope or Hype"
+  link: "https://ieeexplore.ieee.org/document/11077736"
+  authors: "Guangsheng Yu, Qin Wang, et al."
+  year: 2025
+  news:
+    date: 2025-06-04
+    venue: "IEEE Transactions on Computational Social Systems (TCSS)"
+
+- section: blockchain
+  venue: "TCSS"
+  title: "Understanding DAOs: An Empirical Study on Governance Dynamics"
+  link: "https://ieeexplore.ieee.org/document/10891558"
+  authors: "Qin Wang, Guangsheng Yu, et al."
+  year: 2025
+  news:
+    date: 2025-02-17
+    venue: "IEEE Transactions on Computational Social Systems (TCSS)"
+    status: "published online in"
+
+- section: blockchain
+  venue: "TCSS"
+  title: "Cryptocurrency in the Aftermath: Unveiling the Impact of the SVB Collapse"
+  link: "https://ieeexplore.ieee.org/abstract/document/10522795"
+  authors: "Qin Wang, Guangsheng Yu, Shiping Chen"
+  year: 2024
+
+- section: blockchain
+  venue: "IoTJ"
+  title: "Blockchain-Enabled Fish Provenance and Quality Tracking System"
+  link: "https://ieeexplore.ieee.org/abstract/document/9526860"
+  authors: "Xu Wang, Guangsheng Yu, Ren Ping Liu, et al."
+  year: 2021
+
+- section: blockchain
+  venue: "Computer Communications"
+  title: "Capacity Analysis of Public Blockchain"
+  link: "https://www.sciencedirect.com/science/article/pii/S0140366421002437"
+  authors: "Xu Wang, Wei Ni, Xuan Zha, Guangsheng Yu, Ren Ping Liu, et al."
+  year: 2021
+
+- section: blockchain
+  venue: "IPM"
+  title: "A Novel Dual-Blockchained Structure for Contract-theoretic LoRa-based Information Systems"
+  link: "https://doi.org/10.1016/j.ipm.2021.102492"
+  authors: "Guangsheng Yu, Litianyi Zhang, Xu Wang, et al."
+  year: 2021
+
+- section: blockchain
+  venue: "Computers & Security"
+  title: "A Unified Analytical Model for Proof-of-X Schemes"
+  link: "https://www.sciencedirect.com/science/article/pii/S0167404820302108"
+  authors: "Guangsheng Yu, Xuan Zha, Xu Wang, et al."
+  year: 2020
+
+- section: blockchain
+  venue: "Information Systems"
+  title: "Defining Blockchain Governance Principles: A Comprehensive Framework"
+  link: "https://www.sciencedirect.com/science/article/pii/S0306437922000758"
+  authors: "Yue Liu, Qinghua Lu, Guangsheng Yu, et al."
+  year: 2022
+
+- section: blockchain
+  venue: "IA"
+  title: "Survey: Sharding in Blockchains"
+  link: "https://ieeexplore.ieee.org/abstract/document/8954616"
+  authors: "Guangsheng Yu, Xu Wang, et al."
+  year: 2020
+
+- section: blockchain
+  venue: "ICSA'23"
+  title: "A Pattern-oriented Reference Architecture for Governance-driven Blockchain Systems"
+  link: "https://ieeexplore.ieee.org/abstract/document/10092670"
+  authors: "Yue Liu, Qinghua Lu, Guangsheng Yu, et al."
+
+- section: blockchain
+  venue: "EuroPLoP'22"
+  title: "A Pattern Language for Blockchain Governance"
+  link: "https://dl.acm.org/doi/abs/10.1145/3551902.3564802"
+  authors: "Yue Liu, Qinghua Lu, Guangsheng Yu, et al."
+
+- section: blockchain
+  venue: "ICBC'23"
+  title: "Predicting NFT Classification with GNN: A Recommender System for Web3 Assets"
+  link: "https://ieeexplore.ieee.org/abstract/document/10174882"
+  authors: "Guangsheng Yu, Qin Wang, et al."
+
+- section: blockchain
+  venue: "ICBC'23"
+  title: "A First Look into Blockchain DAOs"
+  link: "https://ieeexplore.ieee.org/abstract/document/10174961"
+  authors: "Qin Wang, Guangsheng Yu, et al."
+
+- section: blockchain
+  venue: "ICBC'23"
+  title: "Leveraging Architectural Approaches in Web3 Applications - A DAO Perspective Focused"
+  link: "https://ieeexplore.ieee.org/abstract/document/10174988"
+  authors: "Guangsheng Yu, Qin Wang, Tingting Bi, et al."
+
+- section: blockchain
+  venue: "ICBC'23"
+  title: "A Referable NFT Scheme"
+  link: "https://ieeexplore.ieee.org/abstract/document/10174865"
+  authors: "Qin Wang, Guangsheng Yu, et al."
+
+- section: blockchain
+  venue: "ICBC'22"
+  title: "Carboncoin: Blockchain Tokenization of Carbon Emissions with ESG-based Reputation"
+  link: "https://ieeexplore.ieee.org/abstract/document/9805516"
+  authors: "Oscar Golding, Guangsheng Yu, et al."
+
+- section: blockchain
+  venue: "GLOBECOM'18"
+  title: "Attack and Defence of Ethereum Remote APIs"
+  link: "https://ieeexplore.ieee.org/abstract/document/8644498"
+  authors: "Xu Wang, Xuan Zha, Guangsheng Yu, et al."
+
+- section: blockchain
+  venue: "GLOBECOM'18"
+  title: "An Optimized Round-Robin Scheduling of Speakers for Peers-to-Peers-Based Byzantine Faulty Tolerance"
+  link: "https://ieeexplore.ieee.org/abstract/document/8644251"
+  authors: "Guangsheng Yu, Xu Wang, Xuan Zha, et al."
+
+# ---- Applied Cybersecurity ----
+
+- section: applied
+  venue: "TITS"
+  title: "CAN-Trace Attack: Exploit CAN Messages to Uncover Driving Trajectories"
+  link: "https://ieeexplore.ieee.org/abstract/document/10858595"
+  authors: "Xiaojie Lin, Baihe Ma, Xu Wang, Guangsheng Yu, et al."
+  year: 2025
+  news:
+    date: 2025-01-04
+    venue: "IEEE Transactions on Intelligent Transportation Systems (TITS)"
+    extra: " Congrats to my PhD student, [Xiaojie Lin](https://scholar.google.com/citations?user=TH9WESkAAAAJ)!"
+
+- section: applied
+  venue: "WCM"
+  title: "Accountability and Reliability in 6G O-RAN: Who is Responsible When it Fails?"
+  link: "https://ieeexplore.ieee.org/document/10944629"
+  authors: "Ying He, Guangsheng Yu, Xu Wang, Qin Wang, et al."
+  year: 2025
+
+- section: applied
+  venue: "IoTJ"
+  title: "ByCAN: Reverse Engineering Controller Area Network (CAN) Messages From Bit to Byte Level"
+  link: "https://ieeexplore.ieee.org/abstract/document/10614332"
+  authors: "Xiaojie Lin, Baihe Ma, Xu Wang, Guangsheng Yu, et al."
+  year: 2024
