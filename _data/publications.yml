@@ -318,6 +318,16 @@
 
 - section: applied
   venue: "TITS"
+  title: "A Joint Trajectory Obfuscation and Pseudonym Swapping Mechanism Avoiding Extra Privacy Cost"
+  link: "https://ieeexplore.ieee.org/document/11435522"
+  authors: "Baihe Ma, Xu Wang, Guangsheng Yu, et al."
+  year: 2026
+  news:
+    date: 2026-03-16
+    venue: "IEEE Transactions on Intelligent Transportation Systems (TITS)"
+
+- section: applied
+  venue: "TITS"
   title: "CAN-Trace Attack: Exploit CAN Messages to Uncover Driving Trajectories"
   link: "https://ieeexplore.ieee.org/abstract/document/10858595"
   authors: "Xiaojie Lin, Baihe Ma, Xu Wang, Guangsheng Yu, et al."
