@@ -30,6 +30,17 @@
     venue: "NeurIPS 2026"
 
 - section: ai
+  venue: "NeurIPS'26"
+  title: "Diversity Combining for Multi-Path LLM Reasoning"
+  selected: true
+  link: "https://arxiv.org/abs/2609.38829"
+  authors: "Guangsheng Yu, Litianyi Zhang, Qin Wang, Xu Wang, Mingyuan Li, Shaoxiong Ji, Ren Ping Liu, Massimo Piccardi."
+  image: "images/paper_diversity.png"
+  news:
+    date: 2026-08-17
+    venue: "NeurIPS 2026"
+
+- section: ai
   venue: "TSC"
   title: "PlanTwin: Privacy-Preserving Planning Abstractions for Cloud-Assisted LLM Agents"
   selected: true
