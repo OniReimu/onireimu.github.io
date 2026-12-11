@@ -18,6 +18,15 @@
 # ---- AI, AI-Cybersecurity, AI4Blockchain, Blockchain4AI ----
 
 - section: ai
+  venue: "KDD'26"
+  title: "CFLight: Enhancing Safety with Traffic Signal Control through Counterfactual Learning"
+  link: "https://arxiv.org/abs/2512.09368"
+  authors: "Mingyuan Li, Chunyu Liu, Zhuojun Li, Xiao Liu, Guangsheng Yu, et al."
+  news:
+    date: 2026-12-11
+    venue: "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD'26)"
+
+- section: ai
   venue: "CCS'25"
   title: "Split Unlearning"
   link: "https://dl.acm.org/doi/10.1145/3719027.3744787"
