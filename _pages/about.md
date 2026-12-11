@@ -31,6 +31,10 @@ If you are interested in my research and keen to collaborate or discuss potentia
 - *15.10.2025* [Split Unlearning](https://dl.acm.org/doi/10.1145/3719027.3744787) (ACM CCS'25, 🏆 Distinguished Paper Award)
 
 
+# Funding
+
+- *Lead CI*, [Digital Finance CRC](https://dfcrc.com.au) Scholarship: Blockchain & Distributed Ledger Technologies Tokenization (PRO24-19430). AUD 70K PhD scholarship over 3 years.
+
 # Standards
 
 **We are deeply involved in the Ethereum community, contributing, collaborating, and growing together with this amazing ecosystem! 🚀✨💎🙌 #Ethereum**
