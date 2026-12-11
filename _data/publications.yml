@@ -19,6 +19,17 @@
 # ---- AI, AI-Cybersecurity, AI4Blockchain, Blockchain4AI ----
 
 - section: ai
+  venue: "NeurIPS'26"
+  title: "Frozen Memory Is Not Enough: Rethinking External Memory as Extraction"
+  selected: true
+  link: "https://neurips.cc/virtual/2026/poster/150946"
+  authors: "Mingyuan Li, Guangsheng Yu, Xu Wang, Shaoxiong Ji."
+  image: "images/paper_frozenmemory.png"
+  news:
+    date: 2026-08-17
+    venue: "NeurIPS 2026"
+
+- section: ai
   venue: "TSC"
   title: "PlanTwin: Privacy-Preserving Planning Abstractions for Cloud-Assisted LLM Agents"
   selected: true
