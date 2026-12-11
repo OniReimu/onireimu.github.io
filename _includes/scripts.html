@@ -66,3 +66,26 @@
     hit(location.hash);
   })();
 </script>
+
+<script>
+  // Section titles type in the first time they scroll into view (styles: .sk-type in _sass/_skin.scss)
+  (function () {
+    if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-typed');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.9 });
+    [].forEach.call(document.querySelectorAll('.page__content h1'), function (h) {
+      var s = document.createElement('span');
+      s.className = 'sk-type';
+      s.style.setProperty('--n', h.textContent.trim().length);
+      while (h.firstChild) s.appendChild(h.firstChild);
+      h.appendChild(s);
+      h.classList.add('will-type');
+      io.observe(h);
+    });
+  })();
+</script>

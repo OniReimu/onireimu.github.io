@@ -3,6 +3,7 @@
   Each item gets a sort key "YYYYMMDD|source|9999-index" (so same-day items keep file order once the
   keys are sorted newest first), then is looked up again.
   The first `limit` items (default 5) are shown; the rest are folded under "More news".
+  The list is styled as a reception log (.sk-rx), with a one-line header.
 {%- endcomment -%}
 {%- assign limit = include.limit | default: 5 -%}
 {%- assign keys = "" | split: "" -%}
@@ -15,7 +16,11 @@
 {%- assign keys = keys | push: k -%}
 {%- endfor -%}
 {%- assign keys = keys | sort | reverse -%}
-{%- for k in keys -%}
+{%- assign latest = keys.first %}
+
+<div class="sk-rx" markdown="1">
+<p class="sk-rx-head">RX log // {{ keys.size }} entries // latest {{ latest | slice: 0, 4 }}-{{ latest | slice: 4, 2 }}-{{ latest | slice: 6, 2 }}</p>
+{% for k in keys -%}
 {%- if forloop.index0 == limit %}
 
 <details class="sk-more" markdown="1">
@@ -36,3 +41,5 @@
 
 </details>
 {% endif %}
+
+</div>

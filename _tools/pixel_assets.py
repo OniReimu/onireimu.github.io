@@ -6,6 +6,7 @@
 
     uv run _tools/pixel_assets.py footer    # images/skin/sky-*.png and noise.png
     uv run _tools/pixel_assets.py icons     # prints the $sk-icons map to paste into _sass/_skin.scss
+    uv run _tools/pixel_assets.py sprites   # prints the $sk-sprites map, likewise
 """
 import random
 import sys
@@ -166,6 +167,23 @@ TILES = {"fa-researchgate": [("R", 2, 1)], "fa-linkedin": [("i", 2, 2), ("n", 4,
          "ai-orcid-square": [("i", 2, 2), ("D", 4, 2)]}
 
 
+def runs(rows, on):
+    """SVG path data: one 1px-high rectangle per horizontal run of set cells."""
+    d = ""
+    for y, row in enumerate(rows):
+        x = 0
+        while x < len(row):
+            if row[x] == on:
+                x1 = x
+                while x1 < len(row) and row[x1] == on:
+                    x1 += 1
+                d += f"M{x} {y}h{x1 - x}v1h-{x1 - x}z"
+                x = x1
+            else:
+                x += 1
+    return d
+
+
 def icons():
     rows = {k: v.split("|") for k, v in ICONS.items()}
     for name, letters in TILES.items():
@@ -178,22 +196,93 @@ def icons():
         rows[name] = ["".join(r) for r in g]
     print("$sk-icons: (")
     for name, bitmap in rows.items():
-        d = ""
-        for y, r in enumerate(bitmap):
-            x = 0
-            while x < 9:
-                if r[x] == "#":
-                    x1 = x
-                    while x1 < 9 and r[x1] == "#":
-                        x1 += 1
-                    d += f"M{x} {y}h{x1 - x}v1h-{x1 - x}z"
-                    x = x1
-                else:
-                    x += 1
         print(f"  {name}: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' "
-              f"shape-rendering='crispEdges'%3E%3Cpath d='{d}'/%3E%3C/svg%3E\",")
+              f"shape-rendering='crispEdges'%3E%3Cpath d='{runs(bitmap, '#')}'/%3E%3C/svg%3E\",")
+    print(");")
+
+
+# ---- sprites: 12px-tall silhouettes that stand on the section bars ---------------------------
+def sprites():
+    H = 12
+
+    def canvas(w):
+        return [[0] * w for _ in range(H)]
+
+    def r(c, x0, y0, x1, y1, v=1):
+        for y in range(max(0, y0), min(H, y1)):
+            for x in range(max(0, x0), min(len(c[0]), x1)):
+                c[y][x] = v
+
+    def art(c, x0, y0, rows):
+        for y, row in enumerate(rows):
+            for x, ch in enumerate(row):
+                if ch == "#":
+                    c[y0 + y][x0 + x] = 1
+
+    def pole(c, x, h, lean):
+        for i in range(h):
+            r(c, x + (i * lean) // h, H - 1 - i, x + (i * lean) // h + 1, H - i)
+        r(c, x + lean - 2, H - h, x + lean + 3, H - h + 1)
+        return x + lean, H - h
+
+    def cable(c, a, b, sag):
+        (x0, y0), (x1, y1) = a, b
+        for i in range(x1 - x0 + 1):
+            t = i / (x1 - x0)
+            c[min(H - 1, round(y0 + (y1 - y0) * t + sag * 4 * t * (1 - t)))][x0 + i] = 1
+
+    def pine(c, cx, h):
+        for i in range(h):
+            half = 1 + (i * 3) // h if i % 3 else max(0, (i * 3) // h - 1)
+            r(c, cx - half, H - h + i, cx + half + 1, H - h + i + 1)
+
+    S = {}
+    c = canvas(24)   # relay: a guyed mast and its cabinet
+    r(c, 11, 0, 13, 12); r(c, 8, 2, 16, 3); r(c, 9, 5, 15, 6)
+    for i in range(8): c[4 + i][10 - i] = 1; c[4 + i][13 + i] = 1
+    r(c, 15, 8, 21, 12); r(c, 16, 9, 18, 10, 0)
+    S['relay'] = c
+    c = canvas(30)   # tower: a gutted block and its rubble
+    r(c, 3, 1, 19, 12)
+    for x, cut in [(3, 3), (5, 2), (7, 0), (9, 1), (11, 4), (13, 5), (15, 2), (17, 4)]: r(c, x, 1, x + 2, 1 + cut, 0)
+    for wy in (6, 9):
+        for wx in (5, 9, 13, 16): r(c, wx, wy, wx + 2, wy + 2, 0)
+    r(c, 9, 6, 11, 8)  # one window bricked up
+    for i, hh in enumerate([1, 2, 2, 3, 3, 2, 3, 2, 1, 1]): r(c, 19 + i, H - hh, 20 + i, H)
+    S['tower'] = c
+    c = canvas(30)   # pines and a rock
+    pine(c, 5, 11); pine(c, 13, 7); pine(c, 21, 9)
+    for i, hh in enumerate([1, 2, 3, 3, 2]): r(c, 25 + i, H - hh, 26 + i, H)
+    S['pines'] = c
+    c = canvas(22)   # tank: a water tower
+    r(c, 6, 0, 16, 1); r(c, 4, 1, 18, 6); r(c, 5, 6, 17, 7)
+    r(c, 5, 7, 6, 12); r(c, 16, 7, 17, 12); r(c, 10, 7, 12, 12)
+    for i in range(4): c[7 + i][6 + i] = 1; c[7 + i][15 - i] = 1
+    r(c, 3, 11, 8, 12); r(c, 14, 11, 19, 12)
+    S['tank'] = c
+    c = canvas(46)   # poles: a line with one span down
+    a = pole(c, 4, 11, 1); b = pole(c, 22, 9, -2); d = pole(c, 41, 11, 2)
+    cable(c, a, b, 2)
+    for i in range(8): c[min(H - 1, b[1] + 1 + i)][b[0] + 1 + i // 2] = 1
+    S['poles'] = c
+    c = canvas(28)   # unit: the maintenance unit at its terminal
+    art(c, 2, 0, ['...#......', '...#......', '..######..', '.########.', '.##...###.', '.##...###.', '.########.',
+                  '.########.', '.########.', '.########.', '..######..', '..##..##..'])
+    r(c, 15, 2, 26, 8); r(c, 16, 3, 25, 7, 0); r(c, 17, 4, 22, 5); r(c, 17, 6, 20, 7)
+    r(c, 20, 8, 22, 11); r(c, 17, 11, 25, 12)
+    S['unit'] = c
+    c = canvas(28)   # dish: a ground station and a crate
+    for i, (a, b) in enumerate([(2, 5), (2, 8), (3, 11), (4, 13), (5, 15), (7, 16), (9, 16), (11, 15)]): r(c, a, 0 + i, b + 1, 1 + i)
+    r(c, 12, 2, 13, 3); r(c, 13, 1, 14, 2); r(c, 14, 0, 16, 1)   # feed arm
+    r(c, 10, 8, 13, 12); r(c, 7, 11, 16, 12)
+    r(c, 21, 8, 27, 12); r(c, 22, 9, 26, 10, 0)
+    S['dish'] = c
+
+    print("$sk-sprites: (")
+    for name, c in S.items():
+        print(f"  {name}: ({len(c[0])}, \"{runs(c, 1)}\"),")
     print(");")
 
 
 if __name__ == "__main__":
-    {"footer": footer, "icons": icons}[sys.argv[1]]()
+    {"footer": footer, "icons": icons, "sprites": sprites}[sys.argv[1]]()

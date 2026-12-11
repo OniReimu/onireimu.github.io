@@ -378,11 +378,14 @@ html .page__content h2 {
 }
 
 html .page__content h1 {
-  margin-top: 2.2em;
+  margin-top: calc(2.2em - 24px);
   margin-bottom: 1.1em;
-  padding: 0.4em 0.75em;
+  padding: calc(0.4em + 24px) 0.75em 0.4em;
   border-bottom: 0;
-  background: var(--sk-bar);
+  /* the bar starts 24px down; a sprite (--sk-art, set below) stands on it in that strip */
+  background:
+    var(--sk-art, none) right var(--sk-art-x, 3em) top / auto 24px no-repeat,
+    linear-gradient(var(--sk-bar), var(--sk-bar)) 0 24px / 100% 100% no-repeat;
   box-shadow: 0 4px 0 var(--sk-bg), 0 5px 0 var(--sk-line);
   color: var(--sk-bar-ink);
   font-size: 22px;
@@ -423,7 +426,33 @@ html.dark-theme .page__content h1:before {
   background: var(--sk-hl);
 }
 
-/* set by _includes/scripts.html on the section a link jumps to */
+/* Section titles type in the first time they scroll into view, and the marker
+   flashes on the section a link jumps to. Classes and --n (the title's length)
+   are set by _includes/scripts.html. */
+.sk-type {
+  display: inline-block;
+}
+
+h1.will-type .sk-type {
+  clip-path: inset(0 100% 0 0);
+}
+
+h1.will-type.is-typed .sk-type {
+  clip-path: none;
+  animation: sk-type calc(var(--n) * 40ms) steps(var(--n)) backwards;
+}
+
+@keyframes sk-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media print {
+  h1.will-type .sk-type {
+    clip-path: none;
+  }
+}
+
 html .page__content h1.is-hit:before {
   animation: sk-cursor 0.5s steps(1) 6;
 }
@@ -461,6 +490,22 @@ html.dark-theme .page__content h2:before {
   font-family: $pixel;
   font-size: 0.86em;
   font-weight: normal;
+}
+
+/* News as a reception log (_includes/news.html) */
+.page__content .sk-rx-head {
+  margin: 0 0 0.7em;
+  color: var(--sk-ink-soft);
+  font-family: $pixel;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sk-rx li > em:first-child:before,
+.sk-rx li > p:first-child > em:first-child:before {
+  content: "RX ";
+  color: var(--sk-accent);
 }
 
 /* paper cards */
@@ -630,6 +675,42 @@ $sk-icons: (
 
 .gs-cite i {
   display: none; // the chip says "citations"; a 9px tile would only be a smudge
+}
+
+
+// ---- Section bars: something from the banner's world stands on each ---------------
+// 12px-tall silhouettes in the bar's colour, at 2x. The map is printed by
+// `uv run _tools/pixel_assets.py sprites`; each entry is (width, SVG path).
+$sk-sprites: (
+  relay: (24, "M11 0h2v1h-2zM11 1h2v1h-2zM8 2h8v1h-8zM11 3h2v1h-2zM10 4h4v1h-4zM9 5h6v1h-6zM8 6h1v1h-1zM11 6h2v1h-2zM15 6h1v1h-1zM7 7h1v1h-1zM11 7h2v1h-2zM16 7h1v1h-1zM6 8h1v1h-1zM11 8h2v1h-2zM15 8h6v1h-6zM5 9h1v1h-1zM11 9h2v1h-2zM15 9h1v1h-1zM18 9h3v1h-3zM4 10h1v1h-1zM11 10h2v1h-2zM15 10h6v1h-6zM3 11h1v1h-1zM11 11h2v1h-2zM15 11h6v1h-6z"),
+  tower: (30, "M7 1h2v1h-2zM7 2h4v1h-4zM5 3h6v1h-6zM15 3h2v1h-2zM3 4h8v1h-8zM15 4h2v1h-2zM3 5h10v1h-10zM15 5h4v1h-4zM3 6h2v1h-2zM7 6h6v1h-6zM15 6h1v1h-1zM18 6h1v1h-1zM3 7h2v1h-2zM7 7h6v1h-6zM15 7h1v1h-1zM18 7h1v1h-1zM3 8h16v1h-16zM3 9h2v1h-2zM7 9h2v1h-2zM11 9h2v1h-2zM15 9h1v1h-1zM18 9h1v1h-1zM22 9h2v1h-2zM25 9h1v1h-1zM3 10h2v1h-2zM7 10h2v1h-2zM11 10h2v1h-2zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h7v1h-7zM3 11h26v1h-26z"),
+  pines: (30, "M5 1h1v1h-1zM4 2h3v1h-3zM4 3h3v1h-3zM21 3h1v1h-1zM5 4h1v1h-1zM20 4h3v1h-3zM3 5h5v1h-5zM13 5h1v1h-1zM20 5h3v1h-3zM3 6h5v1h-5zM12 6h3v1h-3zM21 6h1v1h-1zM5 7h1v1h-1zM12 7h3v1h-3zM19 7h5v1h-5zM3 8h5v1h-5zM13 8h1v1h-1zM19 8h5v1h-5zM2 9h7v1h-7zM11 9h5v1h-5zM20 9h3v1h-3zM27 9h2v1h-2zM4 10h3v1h-3zM10 10h7v1h-7zM18 10h7v1h-7zM26 10h4v1h-4zM2 11h7v1h-7zM12 11h3v1h-3zM18 11h12v1h-12z"),
+  tank: (22, "M6 0h10v1h-10zM4 1h14v1h-14zM4 2h14v1h-14zM4 3h14v1h-14zM4 4h14v1h-14zM4 5h14v1h-14zM5 6h12v1h-12zM5 7h2v1h-2zM10 7h2v1h-2zM15 7h2v1h-2zM5 8h1v1h-1zM7 8h1v1h-1zM10 8h2v1h-2zM14 8h1v1h-1zM16 8h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM16 9h1v1h-1zM5 10h1v1h-1zM9 10h4v1h-4zM16 10h1v1h-1zM3 11h5v1h-5zM10 11h2v1h-2zM14 11h5v1h-5z"),
+  poles: (46, "M3 1h5v1h-5zM41 1h5v1h-5zM4 2h1v1h-1zM6 2h2v1h-2zM42 2h1v1h-1zM4 3h1v1h-1zM8 3h3v1h-3zM18 3h5v1h-5zM42 3h1v1h-1zM4 4h1v1h-1zM11 4h8v1h-8zM20 4h2v1h-2zM42 4h1v1h-1zM4 5h1v1h-1zM20 5h2v1h-2zM42 5h1v1h-1zM4 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM41 6h1v1h-1zM4 7h1v1h-1zM21 7h2v1h-2zM41 7h1v1h-1zM4 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM41 8h1v1h-1zM4 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM41 9h1v1h-1zM4 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM41 10h1v1h-1zM4 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM41 11h1v1h-1z"),
+  unit: (28, "M5 0h1v1h-1zM5 1h1v1h-1zM4 2h6v1h-6zM15 2h11v1h-11zM3 3h8v1h-8zM15 3h1v1h-1zM25 3h1v1h-1zM3 4h2v1h-2zM8 4h3v1h-3zM15 4h1v1h-1zM17 4h5v1h-5zM25 4h1v1h-1zM3 5h2v1h-2zM8 5h3v1h-3zM15 5h1v1h-1zM25 5h1v1h-1zM3 6h8v1h-8zM15 6h1v1h-1zM17 6h3v1h-3zM25 6h1v1h-1zM3 7h8v1h-8zM15 7h11v1h-11zM3 8h8v1h-8zM20 8h2v1h-2zM3 9h8v1h-8zM20 9h2v1h-2zM4 10h6v1h-6zM20 10h2v1h-2zM4 11h2v1h-2zM8 11h2v1h-2zM17 11h8v1h-8z"),
+  dish: (28, "M2 0h4v1h-4zM14 0h2v1h-2zM2 1h7v1h-7zM13 1h1v1h-1zM3 2h10v1h-10zM4 3h10v1h-10zM5 4h11v1h-11zM7 5h10v1h-10zM9 6h8v1h-8zM11 7h5v1h-5zM10 8h3v1h-3zM21 8h6v1h-6zM10 9h3v1h-3zM21 9h1v1h-1zM26 9h1v1h-1zM10 10h3v1h-3zM21 10h6v1h-6zM7 11h9v1h-9zM21 11h6v1h-6z"),
+);
+
+@function sk-sprite($name, $fill) {
+  $s: map-get($sk-sprites, $name);
+  @return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='#{nth($s, 1)}' height='12' viewBox='0 0 #{nth($s, 1)} 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23#{$fill}' d='#{nth($s, 2)}'/%3E%3C/svg%3E";
+}
+
+// one per section, in page order, with its distance from the bar's right end
+$sk-bar-art: (relay 3em, tower 9em, pines 5em, tank 12em, poles 4em, unit 7em, dish 3.5em);
+
+@for $i from 1 through length($sk-bar-art) {
+  $a: nth($sk-bar-art, $i);
+  $n: length($sk-bar-art);
+
+  html .page__content h1:nth-of-type(#{$n}n + #{$i}) {
+    --sk-art: #{'url("' + sk-sprite(nth($a, 1), '4e4b42') + '")'}; // = --sk-bar
+    --sk-art-x: #{nth($a, 2)};
+  }
+
+  html.dark-theme .page__content h1:nth-of-type(#{$n}n + #{$i}) {
+    --sk-art: #{'url("' + sk-sprite(nth($a, 1), '1d3540') + '")'};
+  }
 }
 
 
