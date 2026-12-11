@@ -389,6 +389,30 @@ hr {
   border-top: 1px dashed var(--sk-line);
 }
 
+/* Google Scholar citation count (filled by _includes/fetch_google_scholar_stats.html) */
+.page__content a.gs-cite {
+  display: inline-flex;
+  vertical-align: 0.05em;
+  box-shadow: 3px 3px 0 var(--sk-shadow);
+  font-family: $pixel;
+  font-size: 0.8em;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.gs-cite__label,
+.gs-cite__num {
+  padding: 0 0.55em;
+}
+.gs-cite__label {
+  background: var(--sk-bg-sunk);
+  color: var(--sk-ink);
+}
+.gs-cite__num {
+  background: var(--sk-hl);
+  color: var(--sk-hl-ink);
+}
+
 
 // ---- Hero banner: "the last nodes" -------------------------------------------
 // A 496x135 pixel-art loop shown at a whole-number scale (2x, 1x on phones) and
