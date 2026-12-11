@@ -48,3 +48,21 @@
     });
   });
 </script>
+
+<script>
+  // Flash the marker of the section a link jumps to (the smooth scroll leaves the URL hash alone, so no :target)
+  (function () {
+    function hit(hash) {
+      var h = hash && document.getElementById(hash.slice(1));
+      if (!h || h.tagName !== 'H1') return;
+      h.classList.remove('is-hit');
+      void h.offsetWidth; // restart the animation
+      h.classList.add('is-hit');
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (a && a.pathname === location.pathname) hit(a.hash);
+    });
+    hit(location.hash);
+  })();
+</script>
