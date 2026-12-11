@@ -30,6 +30,16 @@
     venue: "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD'26)"
 
 - section: ai
+  venue: "CL"
+  title: "Machine Unlearning for Equalizer Classifiers in 6G Wireless Communication Systems"
+  link: "https://ieeexplore.ieee.org/document/11430524"
+  authors: "Quynh Tu Ngo, Ying He, Hasini Abeywickrama, Guangsheng Yu, et al."
+  year: 2026
+  news:
+    date: 2026-03-11
+    venue: "IEEE Communications Letters (CL)"
+
+- section: ai
   venue: "TSC"
   title: "Client-Cooperative Split Learning"
   link: "https://ieeexplore.ieee.org/document/11422345"
