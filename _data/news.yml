@@ -1,7 +1,10 @@
-# News that is not a paper acceptance. Paper news comes from the `news:` field in publications.yml.
-# Both lists are merged and shown newest first.
+# News written by hand: awards, or several papers in one item. Single-paper news comes from the
+# `news:` field in publications.yml. Both lists are merged and shown newest first.
 #   date: YYYY-MM-DD
 #   text: Markdown, one line
+
+- date: 2026-08-17
+  text: "🎉🎉 Thrilled to announce that two of our papers, [Frozen Memory Is Not Enough: Rethinking External Memory as Extraction](https://neurips.cc/virtual/2026/poster/150946) and [Diversity Combining for Multi-Path LLM Reasoning](https://arxiv.org/abs/2609.38829), have been accepted by **NeurIPS 2026**!"
 
 - date: 2025-10-15
   text: "🌟 We’re beyond excited! 🌟 Absolutely thrilled to share that our paper, [Split Unlearning](https://dl.acm.org/doi/10.1145/3719027.3744787), has been recognized with the 🏆 **Distinguished Paper Award** at **ACM CCS'25**!"

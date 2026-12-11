@@ -19,15 +19,23 @@
 # ---- AI, AI-Cybersecurity, AI4Blockchain, Blockchain4AI ----
 
 - section: ai
+  venue: "AAAI'27"
+  title: "K-Bench: A Benchmark for LLM Unlearning in Agentic Deployments"
+  selected: true
+  link: "https://arxiv.org/abs/2609.12808"
+  authors: "Guangsheng Yu, Yanna Jiang, Qin Wang, Baihe Ma, Xu Wang."
+  image: "images/paper_kbench.png"
+  news:
+    date: 2026-12-01
+    venue: "AAAI Conference on Artificial Intelligence (AAAI'27)"
+
+- section: ai
   venue: "NeurIPS'26"
   title: "Frozen Memory Is Not Enough: Rethinking External Memory as Extraction"
   selected: true
   link: "https://neurips.cc/virtual/2026/poster/150946"
   authors: "Mingyuan Li, Guangsheng Yu, Xu Wang, Shaoxiong Ji."
   image: "images/paper_frozenmemory.png"
-  news:
-    date: 2026-08-17
-    venue: "NeurIPS 2026"
 
 - section: ai
   venue: "NeurIPS'26"
@@ -36,9 +44,6 @@
   link: "https://arxiv.org/abs/2609.38829"
   authors: "Guangsheng Yu, Litianyi Zhang, Qin Wang, Xu Wang, Mingyuan Li, Shaoxiong Ji, Ren Ping Liu, Massimo Piccardi."
   image: "images/paper_diversity.png"
-  news:
-    date: 2026-08-17
-    venue: "NeurIPS 2026"
 
 - section: ai
   venue: "TSC"
