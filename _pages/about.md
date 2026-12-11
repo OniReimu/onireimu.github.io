@@ -37,6 +37,8 @@ If you are interested in my research and keen to collaborate or discuss potentia
 
 - [[*ERC-5521*](https://eips.ethereum.org/EIPS/eip-5521)][[Webpage](https://www.r-nft.io)][[Doc](https://arxiv.org/pdf/2210.10910)], Referable NFT, Finalized!!!
 - [[*ERC-7634*](https://eips.ethereum.org/EIPS/eip-7634)], Limited transfer count NFT, Finalized!!!
+- [[*ERC-8034*](https://eips.ethereum.org/EIPS/eip-8034)], Referable NFT Royalties, Finalized!!!
+- [[*ERC-8515*](https://eips.ethereum.org/EIPS/eip-8515)], GPU Collateral Evidence, Draft.
 
 # Teaching
 
