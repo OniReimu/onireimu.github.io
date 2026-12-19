@@ -19,6 +19,17 @@
 # ---- AI, AI-Cybersecurity, AI4Blockchain, Blockchain4AI ----
 
 - section: ai
+  venue: "ICLR'27"
+  title: "MemoryAthena: Adaptive Routing over Latent and Generated Memories"
+  selected: true
+  link: "https://openreview.net/forum?id=AuhSYSUfO6"
+  authors: "Mingyuan Li, Guangsheng Yu, Juyuan Zhang, Xu Wang, Zhibo Man, Haonan Zhang, Shaoxiong Ji."
+  image: "images/paper_memoryathena.png"
+  news:
+    date: 2026-12-20
+    venue: "International Conference on Learning Representations (ICLR'27)"
+
+- section: ai
   venue: "AAAI'27"
   title: "K-Bench: A Benchmark for LLM Unlearning in Agentic Deployments"
   selected: true
